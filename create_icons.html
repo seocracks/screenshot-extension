@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generador de Iconos PNG</title>
+</head>
+<body>
+    <canvas id="canvas16" width="16" height="16" style="border: 1px solid #ccc; margin: 5px;"></canvas>
+    <canvas id="canvas32" width="32" height="32" style="border: 1px solid #ccc; margin: 5px;"></canvas>
+    <canvas id="canvas48" width="48" height="48" style="border: 1px solid #ccc; margin: 5px;"></canvas>
+    <canvas id="canvas128" width="128" height="128" style="border: 1px solid #ccc; margin: 5px;"></canvas>
+    <br>
+    <button onclick="downloadAll()">Descargar todos los iconos</button>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const center = size / 2;
+            const radius = size * 0.4;
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Fondo circular azul claro
+            ctx.fillStyle = '#64B5F6';
+            ctx.strokeStyle = '#1976D2';
+            ctx.lineWidth = size / 32;
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Cámara principal
+            const camWidth = size * 0.5;
+            const camHeight = size * 0.375;
+            const camX = center - camWidth / 2;
+            const camY = center - camHeight / 2;
+            
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = '#1976D2';
+            ctx.lineWidth = size / 64;
+            ctx.beginPath();
+            ctx.roundRect(camX, camY, camWidth, camHeight, size / 16);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Lente de la cámara
+            const lensRadius = size / 8;
+            ctx.fillStyle = '#E3F2FD';
+            ctx.beginPath();
+            ctx.arc(center, center, lensRadius, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            
+            ctx.fillStyle = '#BBDEFB';
+            ctx.beginPath();
+            ctx.arc(center, center, lensRadius * 0.7, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.fillStyle = '#90CAF9';
+            ctx.beginPath();
+            ctx.arc(center, center, lensRadius * 0.4, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Flash/botón
+            ctx.fillStyle = '#90CAF9';
+            const flashSize = size / 16;
+            ctx.fillRect(center + camWidth * 0.25, camY + flashSize, flashSize, flashSize * 0.75);
+            
+            // Líneas de selección (esquinas)
+            ctx.strokeStyle = '#1976D2';
+            ctx.lineWidth = size / 42;
+            const cornerSize = size / 8;
+            const margin = size / 8;
+            
+            // Esquina superior izquierda
+            ctx.beginPath();
+            ctx.moveTo(margin, margin + cornerSize);
+            ctx.lineTo(margin, margin);
+            ctx.lineTo(margin + cornerSize, margin);
+            ctx.stroke();
+            
+            // Esquina superior derecha
+            ctx.beginPath();
+            ctx.moveTo(size - margin - cornerSize, margin);
+            ctx.lineTo(size - margin, margin);
+            ctx.lineTo(size - margin, margin + cornerSize);
+            ctx.stroke();
+            
+            // Esquina inferior izquierda
+            ctx.beginPath();
+            ctx.moveTo(margin, size - margin - cornerSize);
+            ctx.lineTo(margin, size - margin);
+            ctx.lineTo(margin + cornerSize, size - margin);
+            ctx.stroke();
+            
+            // Esquina inferior derecha
+            ctx.beginPath();
+            ctx.moveTo(size - margin - cornerSize, size - margin);
+            ctx.lineTo(size - margin, size - margin);
+            ctx.lineTo(size - margin, size - margin - cornerSize);
+            ctx.stroke();
+            
+            // Puntos de brillo
+            if (size >= 32) {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.beginPath();
+                ctx.arc(center + lensRadius * 0.3, center - lensRadius * 0.3, size / 64, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                if (size >= 48) {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                    ctx.beginPath();
+                    ctx.arc(center - lensRadius * 0.2, center + lensRadius * 0.4, size / 85, 0, 2 * Math.PI);
+                    ctx.fill();
+                }
+            }
+        }
+        
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        function downloadAll() {
+            downloadCanvas(document.getElementById('canvas16'), 'icon-16.png');
+            setTimeout(() => downloadCanvas(document.getElementById('canvas32'), 'icon-32.png'), 100);
+            setTimeout(() => downloadCanvas(document.getElementById('canvas48'), 'icon-48.png'), 200);
+            setTimeout(() => downloadCanvas(document.getElementById('canvas128'), 'icon-128.png'), 300);
+        }
+        
+        // Dibujar iconos al cargar
+        window.onload = function() {
+            drawIcon(document.getElementById('canvas16'), 16);
+            drawIcon(document.getElementById('canvas32'), 32);
+            drawIcon(document.getElementById('canvas48'), 48);
+            drawIcon(document.getElementById('canvas128'), 128);
+        };
+    </script>
+</body>
+</html>

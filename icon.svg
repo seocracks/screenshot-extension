@@ -1,0 +1,31 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo circular azul claro -->
+  <circle cx="64" cy="64" r="60" fill="#64B5F6" stroke="#1976D2" stroke-width="4"/>
+  
+  <!-- Cámara principal -->
+  <rect x="32" y="40" width="64" height="48" rx="8" fill="white" stroke="#1976D2" stroke-width="2"/>
+  
+  <!-- Lente de la cámara -->
+  <circle cx="64" cy="64" r="16" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+  <circle cx="64" cy="64" r="10" fill="#BBDEFB"/>
+  <circle cx="64" cy="64" r="6" fill="#90CAF9"/>
+  
+  <!-- Flash/botón -->
+  <rect x="80" y="46" width="8" height="6" rx="2" fill="#90CAF9"/>
+  
+  <!-- Líneas de selección (esquinas) -->
+  <g stroke="#1976D2" stroke-width="3" fill="none">
+    <!-- Esquina superior izquierda -->
+    <path d="M20 25 L20 35 M20 25 L30 25"/>
+    <!-- Esquina superior derecha -->
+    <path d="M108 25 L98 25 M108 25 L108 35"/>
+    <!-- Esquina inferior izquierda -->
+    <path d="M20 103 L20 93 M20 103 L30 103"/>
+    <!-- Esquina inferior derecha -->
+    <path d="M108 103 L108 93 M108 103 L98 103"/>
+  </g>
+  
+  <!-- Puntos de brillo -->
+  <circle cx="70" cy="58" r="2" fill="white" opacity="0.8"/>
+  <circle cx="58" cy="70" r="1.5" fill="white" opacity="0.6"/>
+</svg>
